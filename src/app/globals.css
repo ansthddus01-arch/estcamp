@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-pretendard), system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-pretendard), sans-serif;
+}
+
+@theme {
+  /* Figma variables */
+  --color-purple: #8a38f5;
+  --color-yellow: #ffbb27;
+  --color-snow: #f1f1f1;
+
+  /* Figma surface and text colors */
+  --color-ink: #111111;
+  --color-surface: #15151a;
+  --color-surface-raised: #2e2e2e;
+  --color-plum: #251040;
+  --color-indigo: #5454d7;
+  --color-cream: #fff9f2;
+  --color-mist: #d4d4d8;
+  --color-haze: #bebebe;
+  --color-fog: #aaaaaa;
+  --color-slate: #9da1aa;
+  --color-line: #d7d7d7;
+
+  /* Fluid type: the maximum is the Figma size at a 1920px frame */
+  --text-h120: clamp(2.5rem, 6.25vw, 7.5rem);
+  --text-h96: clamp(2.125rem, 5vw, 6rem);
+  --text-h64: clamp(2rem, 3.334vw, 4rem);
+  --text-h62: clamp(1.625rem, 3.23vw, 3.875rem);
+  --text-h48: clamp(1.625rem, 2.5vw, 3rem);
+  --text-h40: clamp(1.5rem, 2.084vw, 2.5rem);
+  --text-h36: clamp(1.25rem, 1.875vw, 2.25rem);
+  --text-h26: clamp(1.125rem, 1.355vw, 1.625rem);
+  --text-h24: clamp(1.0625rem, 1.25vw, 1.5rem);
+  --text-h20: clamp(0.9375rem, 1.042vw, 1.25rem);
+
+  --tracking-tightest: -0.05em;
+
+  --animate-twinkle: twinkle 2s ease-in-out infinite;
+  --animate-float: float 2.8s ease-in-out infinite;
+  --animate-slide-in-down: slide-in-down 0.8s linear both;
+  --animate-meteor-shoot: meteor-shoot 9s ease-in-out infinite both;
+  --animate-sparkle: sparkle 3s ease-in-out infinite;
+  --animate-dot-twinkle: dot-twinkle 4s ease-in-out infinite;
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+  @keyframes dot-twinkle {
+    0%, 100% { opacity: calc(var(--dot-opacity) * 0.25); }
+    50% { opacity: var(--dot-opacity); }
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.65) rotate(-8deg); }
+    50% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3%); }
+  }
+  @keyframes slide-in-down {
+    from { opacity: 0; transform: translateY(-10%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes meteor-shoot {
+    0% { opacity: 0; transform: translate(calc(var(--meteor-x) * -1), calc(var(--meteor-y) * -1)); }
+    12% { opacity: 1; }
+    44% { opacity: 1; }
+    56%, 100% { opacity: 0; transform: translate(var(--meteor-x), var(--meteor-y)); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: #000;
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-tightest);
+    word-break: keep-all;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-yellow);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .bg-hero {
+    background-image:
+      linear-gradient(199.87deg, rgb(157 157 157 / 0) 23.4%, rgb(17 17 17 / 0.7) 87.26%),
+      linear-gradient(160.6deg, rgb(89 36 173 / 0.7) 5.8%, rgb(66 56 255 / 0.7) 27.56%, rgb(97 41 170 / 0.7) 61.78%),
+      linear-gradient(74.07deg, rgb(43 33 69) 5.27%, rgb(23 21 31) 46.68%, rgb(14 13 18) 94.73%);
+  }
+
+  .bg-space {
+    background-image: linear-gradient(106deg, #0a014a 0%, #28005f 37%, #050146 60%, #031158 73%, #081764 85%, #0f1b71 100%);
+  }
+
+  .bg-req-card {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.25), rgb(59 59 59 / 0.25));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motion-star { animation: none; }
+  .motion-sparkle { animation: none; opacity: 1; transform: none; }
+  .motion-meteor { animation: none; opacity: 1; transform: none; }
+  .motion-float { animation: none; }
+  .motion-enter { animation: none; opacity: 1; transform: none; }
+}
