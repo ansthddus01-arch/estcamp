@@ -13,14 +13,16 @@ export function Requirements() {
   const last = REQUIREMENTS.length - 1;
 
   const trackStyle = {
-    "--card": "min(calc(100vw - 2rem), 1281px)",
+    // 100vw는 스크롤바까지 포함해 오른쪽 여백이 사라지므로, 섹션 실제 너비(cqw) 기준으로 계산
+    // --pad: 다른 섹션과 같은 좌우 여백 (모바일 16 / 태블릿 32 / 데스크톱 20px, 최대 콘텐츠 폭 1280px)
+    "--card": "min(calc(100cqw - 2 * var(--pad)), 1280px)",
     "--gap": "clamp(1rem, 3vw, 58px)",
-    paddingLeft: "calc(50vw - var(--card) / 2)",
+    paddingLeft: "calc(50cqw - var(--card) / 2)",
     transform: `translateX(calc(${-active} * (var(--card) + var(--gap))))`,
   } as CSSProperties;
 
   return (
-    <section id="requirements" aria-roledescription="carousel" aria-label="지원 요건" className="relative mt-24 overflow-x-clip xl:mt-[344px]">
+    <section id="requirements" aria-roledescription="carousel" aria-label="지원 요건" className="@container relative mt-24 overflow-x-clip [--pad:1rem] md:[--pad:2rem] xl:mt-[344px] xl:[--pad:20px]">
       <Image
         src="/images/est-constellation.png"
         alt=""
