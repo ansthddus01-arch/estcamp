@@ -32,7 +32,7 @@ export function Requirements() {
         className="motion-float animate-float absolute -top-[120px] left-[9.6%] hidden w-[24vw] max-w-[460px] rotate-[-9.45deg] xl:block"
       />
 
-      <Reveal className="mx-auto flex max-w-[559px] flex-col items-center gap-6 px-4 text-center xl:gap-10">
+      <Reveal className="mx-auto flex max-w-[559px] flex-col items-center gap-4 px-4 md:gap-6 text-center xl:gap-10">
         <p className="text-h24 leading-none font-bold text-yellow">나도 가능할까? 지금 바로 확인해보세요.</p>
         <h2 className="text-h64 leading-none font-bold text-snow">지원 요건 확인하기</h2>
         <div className="flex items-center gap-4 text-xs text-white">
@@ -62,7 +62,7 @@ export function Requirements() {
         </div>
       </Reveal>
 
-      <div className="mt-12 xl:mt-[75px]">
+      <div className="mt-8 md:mt-12 xl:mt-[75px]">
         <div className="flex w-max gap-(--gap) transition-transform duration-500 ease-out motion-reduce:transition-none" style={trackStyle}>
           {REQUIREMENTS.map((item, index) => (
             <article
@@ -102,7 +102,7 @@ export function Requirements() {
                 sizes="300px"
                 crop={item.crop}
                 imageClassName={item.crop ? "object-fill" : "object-contain"}
-                className="relative h-[168px] w-[200px] shrink-0 md:h-[252px] md:w-[300px]"
+                className="relative h-[121px] w-[220px] shrink-0 self-start md:h-[252px] md:w-[300px] md:self-auto"
               />
             </article>
           ))}

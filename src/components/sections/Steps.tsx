@@ -43,7 +43,7 @@ const PORTFOLIO_ART = {
 
 function Illustration({ art, label }: { art: { width: number; height: number; layers: Layer[] }; label: string }) {
   return (
-    <div role="img" aria-label={label} className="relative w-full max-w-[664px]" style={{ aspectRatio: `${art.width} / ${art.height}` }}>
+    <div role="img" aria-label={label} className="relative w-[89%] max-w-[664px] md:w-full" style={{ aspectRatio: `${art.width} / ${art.height}` }}>
       {art.layers.map((layer, index) => (
         <div
           key={index}
@@ -81,22 +81,27 @@ function Illustration({ art, label }: { art: { width: number; height: number; la
 type StepCopyProps = {
   step: string;
   label: string;
-  title: string;
+  titleLines: [string, string];
   lines: [string, string];
+  /** 모바일에서도 설명 첫 줄 뒤에서 줄바꿈 (피그마 모바일 시안 기준) */
+  breakOnMobile?: boolean;
 };
 
-function StepCopy({ step, label, title, lines }: StepCopyProps) {
+function StepCopy({ step, label, titleLines, lines, breakOnMobile = false }: StepCopyProps) {
   return (
-    <div className="flex flex-col items-center gap-[30px]">
-      <div className="flex flex-col items-center gap-2.5">
+    <div className="flex flex-col items-center gap-3 md:gap-[30px]">
+      <div className="flex flex-col items-center gap-3 md:gap-2.5">
         <p className="text-h24 leading-none font-bold">
           <span className="text-yellow">{step}</span> {label}
         </p>
-        <h3 className="text-h36 leading-[1.3] font-bold">{title}</h3>
+        <h3 className="text-h36 leading-[1.3] font-bold">
+          {titleLines[0]}
+          <br className="md:hidden" /> {titleLines[1]}
+        </h3>
       </div>
       <p className="text-sm leading-[1.6] md:text-base md:leading-normal">
         {lines[0]}
-        <br className="max-md:hidden" /> {lines[1]}
+        <br className={breakOnMobile ? undefined : "max-md:hidden"} /> {lines[1]}
       </p>
     </div>
   );
@@ -107,7 +112,7 @@ export function Steps() {
     <section id="steps" className="px-4 pt-24 md:px-8 xl:pt-[170px]">
       <Reveal className="text-center">
         <p className="text-h36 leading-[1.3] font-bold text-yellow">압도적 혜택, 실전의 기회</p>
-        <h2 className="text-h64 mt-5 leading-[1.3] font-bold text-snow">
+        <h2 className="text-h64 mt-4 md:mt-5 leading-[1.3] font-bold text-snow">
           이스트캠프에서 시작하는
           <br />
           가장 확실한 커리어 점프
@@ -115,12 +120,13 @@ export function Steps() {
       </Reveal>
 
       <div className="mx-auto mt-14 flex max-w-[820px] flex-col items-center gap-14 md:mt-20 md:gap-20 text-center xl:mt-40 xl:gap-[120px]">
-        <Reveal className="flex w-full flex-col items-center gap-[30px]">
+        <Reveal className="flex w-full flex-col items-center gap-6 md:gap-[30px]">
           <Illustration art={GROWTH_ART} label="학사모, 기업 건물, 코인, 상승 화살표 일러스트" />
           <StepCopy
             step="STEP 01"
             label="성장 지원"
-            title="압도적 경제 지원과 기업 인턴십으로 보장하는 확실한 성장"
+            titleLines={["압도적 경제 지원과 기업 인턴십으로", "보장하는 확실한 성장"]}
+            breakOnMobile
             lines={[
               "1,300만 원 이상의 전폭적인 지원으로 학습에만 몰입하고,",
               "AI 선도 기업의 직영 교육을 통해 수료 후 실무 현장으로 연결되는 인턴십 기회를 경험해요.",
@@ -128,12 +134,12 @@ export function Steps() {
           />
         </Reveal>
 
-        <Reveal className="flex w-full flex-col items-center gap-[30px]">
+        <Reveal className="flex w-full flex-col items-center gap-6 md:gap-[30px]">
           <Illustration art={PORTFOLIO_ART} label="노트북과 프로필, 말풍선, 체크 카드 일러스트" />
           <StepCopy
             step="STEP 02"
             label="실무 역량"
-            title="현업 밀착 코칭으로 완성하는 실전 중심 독보적 포트폴리오"
+            titleLines={["현업 밀착 코칭으로 완성하는", "실전 중심 독보적 포트폴리오"]}
             lines={[
               "실시간 현업 교육과 실무진의 1:1 밀착 관리를 바탕으로 3단계 실무 프로젝트를 완수하여,",
               "현장에서 즉시 활용 가능한 나만의 차별화된 포트폴리오를 만들어요.",

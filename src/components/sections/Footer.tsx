@@ -31,7 +31,7 @@ export function Footer() {
         </div>
 
         <div className="mt-5 flex flex-col gap-5 md:mt-6 md:flex-row md:items-center md:justify-between">
-          <address className="flex flex-col gap-2 text-xs leading-none text-snow not-italic">
+          <address className="flex flex-col gap-1.5 text-xs leading-none md:gap-2 text-snow not-italic">
             <p>서울시 서초구 반포대로 3, 이스트빌딩</p>
             <p>문의처 : 010-5084-4620 (평일 오전 10시~오후 5시)</p>
             <p>© 2026 ESTfamily All Rights Reserved.</p>

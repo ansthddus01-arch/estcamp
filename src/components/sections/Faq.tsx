@@ -12,18 +12,18 @@ export function Faq() {
 
   return (
     <section id="faq" className="mx-auto mt-24 max-w-[1320px] px-4 pb-24 md:px-8 xl:mt-[243px] xl:px-5 xl:pb-[120px]">
-      <Reveal className="flex flex-col items-center gap-6 xl:gap-10">
+      <Reveal className="flex flex-col items-center gap-3 md:gap-8 xl:gap-10">
         <CropImage
           src="/images/qna.png"
           alt=""
           sizes="240px"
           crop={{ left: -60.37, top: -20.38, width: 220.51, height: 140.92 }}
-          className="motion-float animate-float relative h-20 w-[92px]"
+          className="motion-float animate-float relative h-16 w-[74px] md:h-20 md:w-[92px]"
         />
         <h2 className="text-h40 leading-[1.25] font-bold text-snow">자주 묻는 질문</h2>
       </Reveal>
 
-      <div className="mt-6 xl:mt-10">
+      <div className="mt-6 flex flex-col gap-2 md:mt-8 md:gap-0 xl:mt-10">
         {FAQ_ITEMS.map((item, index) => {
           const isOpen = openIndex === index;
           const panelId = `${baseId}-panel-${index}`;
@@ -39,7 +39,7 @@ export function Faq() {
                     isOpen ? "bg-ink text-sm md:text-h24" : "text-sm md:text-h20"
                   }`}
                 >
-                  <span className="flex gap-5 md:gap-[47px]">
+                  <span className="flex gap-3 md:gap-[47px]">
                     <span className="shrink-0">Q.</span>
                     <span>{item.question}</span>
                   </span>
@@ -58,7 +58,7 @@ export function Faq() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeOut" }}
                   >
-                    <div className="flex items-center gap-5 p-5 md:py-6 md:gap-11 md:px-10">
+                    <div className="flex items-start gap-3 p-5 md:items-center md:gap-11 md:px-10 md:py-6">
                       <span className="text-sm leading-[1.25] font-bold md:text-h24">A.</span>
                       <p className="text-sm leading-normal md:text-lg">{item.answer}</p>
                     </div>

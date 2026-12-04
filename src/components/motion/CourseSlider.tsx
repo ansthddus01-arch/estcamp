@@ -96,7 +96,7 @@ export function CourseSlider() {
   };
 
   return (
-    <div role="group" aria-roledescription="carousel" aria-label="교육과정" className="relative mt-8 xl:-mt-[93px]">
+    <div role="group" aria-roledescription="carousel" aria-label="교육과정" className="relative mt-24 xl:-mt-[93px]">
       <div
         ref={scrollerRef}
         tabIndex={0}
@@ -124,7 +124,7 @@ export function CourseSlider() {
                 />
               </div>
 
-              <div className="relative z-10 flex flex-col gap-10 xl:min-w-0 xl:flex-1 xl:gap-[72px]">
+              <div className="relative z-10 flex flex-col gap-4 md:gap-10 xl:min-w-0 xl:flex-1 xl:gap-[72px]">
                 <p className="flex items-end uppercase">
                   <span className="text-h40 leading-none text-snow">{formatIndex(index)}</span>
                   <span aria-hidden className="flex size-[18px] items-center justify-center">
@@ -132,7 +132,7 @@ export function CourseSlider() {
                   </span>
                   <span className="translate-y-1.5 text-base leading-none text-fog md:text-h20">{course.label}</span>
                 </p>
-                <div className="flex flex-col items-start gap-8 xl:gap-[60px]">
+                <div className="flex flex-col items-start gap-7 md:gap-8 xl:gap-[60px]">
                   <div className="flex flex-col gap-4 xl:gap-[26px]">
                     <h2 className="text-h40 leading-[1.25] font-bold whitespace-nowrap text-snow">
                       {course.titleLines[0]}

@@ -22,7 +22,7 @@ export const BENEFIT_ROWS: Benefit[][] = [
       title: "1:1 커리어컨설팅",
       description: "취업준비생들에게 제공되는 전문 상담사의 자소서 첨삭과 모의면잡 3회",
       icon: "/images/benefit-consulting.png",
-      iconClassName: "h-[63px] w-[90px]",
+      iconClassName: "h-[50px] w-[72px] md:h-[63px] md:w-[90px]",
       iconFit: "object-fill object-bottom",
     },
     {
