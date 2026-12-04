@@ -1,16 +1,65 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { CropImage } from "@/components/ui/CropImage";
 import { REQUIREMENTS } from "@/constants/content";
 
 const formatIndex = (index: number) => String(index + 1).padStart(2, "0");
 
+/** 이 거리(px) 이상 가로로 끌면 드래그로 보고, SWIPE_PX 이상이면 다음/이전 카드로 넘긴다. */
+const DRAG_START_PX = 8;
+const SWIPE_PX = 50;
+
+type DragState = { pointerId: number; startX: number; moved: boolean };
+
 export function Requirements() {
   const [active, setActive] = useState(1);
   const last = REQUIREMENTS.length - 1;
+  const dragRef = useRef<DragState | null>(null);
+  const suppressClickRef = useRef(false);
+  const [dragX, setDragX] = useState(0);
+  const isDragging = dragX !== 0;
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    suppressClickRef.current = false;
+    dragRef.current = { pointerId: event.pointerId, startX: event.clientX, moved: false };
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const delta = event.clientX - drag.startX;
+    if (!drag.moved) {
+      if (Math.abs(delta) < DRAG_START_PX) return;
+      drag.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    // 첫/마지막 카드에서 바깥쪽으로 끌면 저항감을 준다
+    const atEdge = (active === 0 && delta > 0) || (active === last && delta < 0);
+    setDragX(atEdge ? delta / 3 : delta);
+  };
+
+  const handlePointerEnd = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    if (!drag.moved) return;
+    suppressClickRef.current = true;
+    const delta = event.type === "pointercancel" ? 0 : event.clientX - drag.startX;
+    if (delta <= -SWIPE_PX) setActive((index) => Math.min(last, index + 1));
+    if (delta >= SWIPE_PX) setActive((index) => Math.max(0, index - 1));
+    setDragX(0);
+  };
+
+  const handleClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+    if (!suppressClickRef.current) return;
+    suppressClickRef.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  };
 
   const trackStyle = {
     // 100vw는 스크롤바까지 포함해 오른쪽 여백이 사라지므로, 섹션 실제 너비(cqw) 기준으로 계산
@@ -18,7 +67,7 @@ export function Requirements() {
     "--card": "min(calc(100cqw - 2 * var(--pad)), 1280px)",
     "--gap": "clamp(1rem, 3vw, 58px)",
     paddingLeft: "calc(50cqw - var(--card) / 2)",
-    transform: `translateX(calc(${-active} * (var(--card) + var(--gap))))`,
+    transform: `translateX(calc(${-active} * (var(--card) + var(--gap)) + ${dragX}px))`,
   } as CSSProperties;
 
   return (
@@ -62,8 +111,19 @@ export function Requirements() {
         </div>
       </Reveal>
 
-      <div className="mt-8 md:mt-12 xl:mt-[75px]">
-        <div className="flex w-max gap-(--gap) transition-transform duration-500 ease-out motion-reduce:transition-none" style={trackStyle}>
+      <div
+        className="mt-8 cursor-grab touch-pan-y select-none active:cursor-grabbing md:mt-12 xl:mt-[75px]"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onClickCapture={handleClickCapture}
+        onDragStart={(event) => event.preventDefault()}
+      >
+        <div
+          className={`flex w-max gap-(--gap) ease-out motion-reduce:transition-none ${isDragging ? "" : "transition-transform duration-500"}`}
+          style={trackStyle}
+        >
           {REQUIREMENTS.map((item, index) => (
             <article
               key={item.title}
@@ -87,7 +147,7 @@ export function Requirements() {
                       aria-label={`${dot + 1}번 요건 보기`}
                       aria-current={dot === index}
                       onClick={() => setActive(dot)}
-                      className={`flex size-11 items-center justify-center rounded-full border border-white text-base font-bold tracking-normal transition-colors duration-200 md:size-[50px] md:text-xl ${
+                      className={`flex size-11 items-center justify-center rounded-full border border-white text-base font-bold transition-colors duration-200 md:size-[50px] md:text-xl ${
                         dot === index ? "bg-snow text-[#0f0f0f]" : "text-snow hover:bg-white/15"
                       }`}
                     >
