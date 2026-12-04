@@ -69,11 +69,11 @@ export function Requirements() {
               key={item.title}
               aria-hidden={index !== active}
               aria-label={`${index + 1} / ${REQUIREMENTS.length}`}
-              className="bg-req-card flex w-(--card) items-center justify-between gap-6 rounded-[30px] border border-white/30 px-5 py-8 backdrop-blur-sm max-md:flex-col-reverse md:px-[calc(var(--card)*0.086)] md:py-[82px]"
+              className="bg-req-card flex w-(--card) items-center justify-between gap-5 rounded-[30px] border border-white/30 px-5 py-8 backdrop-blur-sm max-md:flex-col-reverse md:px-[calc(var(--card)*0.086)] md:py-[82px]"
             >
               <div className="flex min-w-0 flex-1 flex-col gap-6 self-stretch md:min-h-[310px] md:justify-between">
                 <h3 className="text-h36 leading-[1.25] font-bold text-snow [text-shadow:0_4px_4px_rgb(0_0_0/0.25)]">{item.title}</h3>
-                <div className="text-h24 leading-normal text-snow">
+                <div className="text-sm leading-[1.6] text-snow md:text-h24 md:leading-normal">
                   {item.lines.map((line) => (
                     <p key={line}>{line}</p>
                   ))}

@@ -112,7 +112,7 @@ export function CourseSlider() {
       >
         {COURSES.map((course, index) => (
           <article key={course.label} aria-label={`${index + 1} / ${COURSES.length}`} className="w-full shrink-0 snap-start">
-            <div className="mx-auto flex max-w-[1320px] flex-col gap-10 px-4 md:px-8 xl:flex-row xl:items-center xl:gap-[93px] xl:px-5">
+            <div className="mx-auto flex max-w-[1320px] flex-col gap-7 px-4 md:gap-10 md:px-8 xl:flex-row xl:items-center xl:gap-[93px] xl:px-5">
               <div className="relative aspect-[873/576] w-full xl:w-[68.2%] xl:shrink-0">
                 <CropImage
                   src={course.image}
@@ -130,7 +130,7 @@ export function CourseSlider() {
                   <span aria-hidden className="flex size-[18px] items-center justify-center">
                     <Image src="/images/frontend-divider.svg" alt="" width={25} height={2} className="max-w-none rotate-[134.39deg]" />
                   </span>
-                  <span className="text-h20 translate-y-1.5 leading-none text-fog">{course.label}</span>
+                  <span className="translate-y-1.5 text-base leading-none text-fog md:text-h20">{course.label}</span>
                 </p>
                 <div className="flex flex-col items-start gap-8 xl:gap-[60px]">
                   <div className="flex flex-col gap-4 xl:gap-[26px]">
@@ -139,7 +139,7 @@ export function CourseSlider() {
                       <br />
                       {course.titleLines[1]}
                     </h2>
-                    <p className="text-h20 leading-[1.25] text-haze">
+                    <p className="text-sm leading-[1.25] text-haze md:text-h20">
                       {course.descriptionLines[0]}
                       <br />
                       {course.descriptionLines[1]}

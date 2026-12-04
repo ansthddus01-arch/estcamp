@@ -17,7 +17,7 @@ export function PillLink({ href, children, variant = "purple", size = "md", clas
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full py-3 pr-4 pl-6 font-bold whitespace-nowrap transition duration-200 ease-in-out hover:-translate-y-0.5 hover:brightness-110 motion-reduce:transform-none xl:py-4 xl:pr-5 xl:pl-7 ${
+      className={`inline-flex items-center justify-center gap-2.5 rounded-full py-3.5 pr-5 pl-6 font-bold whitespace-nowrap transition duration-200 ease-in-out hover:-translate-y-0.5 hover:brightness-110 motion-reduce:transform-none xl:py-4 xl:pr-5 xl:pl-7 ${
         size === "lg" ? "text-h24" : "text-h20"
       } ${isYellow ? "bg-yellow text-ink" : "bg-purple text-white"} ${className}`}
     >

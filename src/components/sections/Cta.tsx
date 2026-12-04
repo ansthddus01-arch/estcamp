@@ -7,7 +7,7 @@ export function Cta() {
       <Reveal className="flex flex-col items-center gap-10 xl:gap-[60px]">
         <div className="flex flex-col gap-5">
           <h2 className="text-h40 leading-[1.25] font-bold text-snow">시작은 이스트 캠프에서, 결과는 취업입니다</h2>
-          <p className="text-h24 leading-normal text-snow">지금 바로 신청하고 당신의 가능성을 현실로 만들어보세요</p>
+          <p className="text-base leading-[1.5] text-snow md:text-h24">지금 바로 신청하고 당신의 가능성을 현실로 만들어보세요</p>
         </div>
         <PillLink href="#requirements" variant="yellow">지원하기</PillLink>
       </Reveal>

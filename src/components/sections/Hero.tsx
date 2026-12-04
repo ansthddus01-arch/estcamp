@@ -27,7 +27,7 @@ export function Hero() {
         </span>
       </h1>
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-[1150fr_623fr] xl:mt-[60px]">
+      <div className="mt-6 grid gap-5 lg:grid-cols-[1150fr_623fr] xl:mt-[60px]">
         <article className="relative aspect-[358/300] overflow-hidden sm:aspect-[1150/648]">
           <CropImage
             src="/images/hero-art-base.png"
@@ -74,7 +74,7 @@ export function Hero() {
                   Now recruiting
                   <Image src="/images/arrow-outward-28.svg" alt="" width={28} height={28} className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </span>
-                <span className="text-h20 leading-[1.25] tracking-normal text-[#dbdbdb]">
+                <span className="text-sm leading-[1.25] tracking-normal text-[#dbdbdb] md:text-h20">
                   실무 프로젝트로 시작하는
                   <br />
                   개발자 커리어
@@ -101,7 +101,7 @@ export function Hero() {
                 About
                 <Image src="/images/arrow-outward-30.svg" alt="" width={30} height={30} className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
-              <span className="text-h20 mt-4 block leading-[1.25] tracking-normal text-white xl:mt-5">
+              <span className="mt-4 block text-base leading-[1.25] md:text-h20 tracking-normal text-white xl:mt-5">
                 실무처럼 협업하고
                 <br />
                 프로젝트로 결과를 남깁니다

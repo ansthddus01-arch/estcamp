@@ -92,9 +92,9 @@ function StepCopy({ step, label, title, lines }: StepCopyProps) {
         <p className="text-h24 leading-none font-bold">
           <span className="text-yellow">{step}</span> {label}
         </p>
-        <h3 className="text-h36 leading-[1.25] font-bold">{title}</h3>
+        <h3 className="text-h36 leading-[1.3] font-bold">{title}</h3>
       </div>
-      <p className="leading-normal">
+      <p className="text-sm leading-[1.6] md:text-base md:leading-normal">
         {lines[0]}
         <br className="max-md:hidden" /> {lines[1]}
       </p>
@@ -106,7 +106,7 @@ export function Steps() {
   return (
     <section id="steps" className="px-4 pt-24 md:px-8 xl:pt-[170px]">
       <Reveal className="text-center">
-        <p className="text-h36 leading-[1.25] font-bold text-yellow">압도적 혜택, 실전의 기회</p>
+        <p className="text-h36 leading-[1.3] font-bold text-yellow">압도적 혜택, 실전의 기회</p>
         <h2 className="text-h64 mt-5 leading-[1.3] font-bold text-snow">
           이스트캠프에서 시작하는
           <br />
@@ -114,7 +114,7 @@ export function Steps() {
         </h2>
       </Reveal>
 
-      <div className="mx-auto mt-20 flex max-w-[820px] flex-col items-center gap-20 text-center xl:mt-40 xl:gap-[120px]">
+      <div className="mx-auto mt-14 flex max-w-[820px] flex-col items-center gap-14 md:mt-20 md:gap-20 text-center xl:mt-40 xl:gap-[120px]">
         <Reveal className="flex w-full flex-col items-center gap-[30px]">
           <Illustration art={GROWTH_ART} label="학사모, 기업 건물, 코인, 상승 화살표 일러스트" />
           <StepCopy

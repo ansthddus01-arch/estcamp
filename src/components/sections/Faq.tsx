@@ -12,7 +12,7 @@ export function Faq() {
 
   return (
     <section id="faq" className="mx-auto mt-24 max-w-[1320px] px-4 pb-24 md:px-8 xl:mt-[243px] xl:px-5 xl:pb-[120px]">
-      <Reveal className="flex flex-col items-center gap-8 xl:gap-10">
+      <Reveal className="flex flex-col items-center gap-6 xl:gap-10">
         <CropImage
           src="/images/qna.png"
           alt=""
@@ -23,7 +23,7 @@ export function Faq() {
         <h2 className="text-h40 leading-[1.25] font-bold text-snow">자주 묻는 질문</h2>
       </Reveal>
 
-      <div className="mt-8 xl:mt-10">
+      <div className="mt-6 xl:mt-10">
         {FAQ_ITEMS.map((item, index) => {
           const isOpen = openIndex === index;
           const panelId = `${baseId}-panel-${index}`;
@@ -35,8 +35,8 @@ export function Faq() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className={`flex min-h-20 w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-snow transition-colors duration-200 hover:bg-white/5 md:px-10 ${
-                    isOpen ? "text-h24 bg-ink" : "text-h20"
+                  className={`flex min-h-20 w-full items-center justify-between gap-4 p-5 text-left font-bold md:py-4 text-snow transition-colors duration-200 hover:bg-white/5 md:px-10 ${
+                    isOpen ? "bg-ink text-sm md:text-h24" : "text-sm md:text-h20"
                   }`}
                 >
                   <span className="flex gap-5 md:gap-[47px]">
@@ -58,9 +58,9 @@ export function Faq() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeOut" }}
                   >
-                    <div className="flex items-center gap-5 px-5 py-6 md:gap-11 md:px-10">
-                      <span className="text-h24 leading-[1.25] font-bold">A.</span>
-                      <p className="text-lg leading-normal">{item.answer}</p>
+                    <div className="flex items-center gap-5 p-5 md:py-6 md:gap-11 md:px-10">
+                      <span className="text-sm leading-[1.25] font-bold md:text-h24">A.</span>
+                      <p className="text-sm leading-normal md:text-lg">{item.answer}</p>
                     </div>
                   </m.div>
                 )}

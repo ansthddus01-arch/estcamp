@@ -4,7 +4,7 @@ import { FOOTER_LINKS } from "@/constants/content";
 
 export function Footer() {
   return (
-    <footer className="bg-black px-4 py-[60px] md:px-8">
+    <footer className="bg-black px-4 pt-12 pb-14 md:px-8 md:py-[60px]">
       <div className="mx-auto max-w-[1280px]">
         <div className="flex items-end justify-between border-b border-snow/40 pb-3">
           <CropImage
@@ -30,13 +30,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="mt-5 flex flex-col gap-5 md:mt-6 md:flex-row md:items-center md:justify-between">
           <address className="flex flex-col gap-2 text-xs leading-none text-snow not-italic">
             <p>서울시 서초구 반포대로 3, 이스트빌딩</p>
             <p>문의처 : 010-5084-4620 (평일 오전 10시~오후 5시)</p>
             <p>© 2026 ESTfamily All Rights Reserved.</p>
           </address>
-          <nav aria-label="푸터 메뉴" className="flex flex-wrap items-center gap-4 leading-normal text-snow uppercase">
+          <nav aria-label="푸터 메뉴" className="flex flex-wrap items-center gap-4 text-xs leading-normal text-snow uppercase md:text-base">
             {FOOTER_LINKS.map((link, index) => (
               <Fragment key={link}>
                 {index > 0 && <span aria-hidden>|</span>}

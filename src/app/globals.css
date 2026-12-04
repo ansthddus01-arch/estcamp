@@ -26,14 +26,14 @@
 
   /* Fluid type: the maximum is the Figma size at a 1920px frame */
   --text-h120: clamp(2.5rem, 6.25vw, 7.5rem);
-  --text-h96: clamp(2.125rem, 5vw, 6rem);
+  --text-h96: clamp(2rem, 5vw, 6rem);
   --text-h64: clamp(2rem, 3.334vw, 4rem);
-  --text-h62: clamp(1.625rem, 3.23vw, 3.875rem);
-  --text-h48: clamp(1.625rem, 2.5vw, 3rem);
+  --text-h62: clamp(1.5rem, 3.23vw, 3.875rem);
+  --text-h48: clamp(1.5rem, 2.5vw, 3rem);
   --text-h40: clamp(1.5rem, 2.084vw, 2.5rem);
   --text-h36: clamp(1.25rem, 1.875vw, 2.25rem);
-  --text-h26: clamp(1.125rem, 1.355vw, 1.625rem);
-  --text-h24: clamp(1.0625rem, 1.25vw, 1.5rem);
+  --text-h26: clamp(1.25rem, 1.355vw, 1.625rem);
+  --text-h24: clamp(1rem, 1.25vw, 1.5rem);
   --text-h20: clamp(0.9375rem, 1.042vw, 1.25rem);
 
   --tracking-tightest: -0.05em;
