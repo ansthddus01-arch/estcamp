@@ -102,7 +102,7 @@ export function Requirements() {
                 sizes="300px"
                 crop={item.crop}
                 imageClassName={item.crop ? "object-fill" : "object-contain"}
-                className="relative h-[121px] w-[220px] shrink-0 self-start md:h-[252px] md:w-[300px] md:self-auto"
+                className="relative aspect-[300/252] w-[220px] shrink-0 self-center md:w-[300px]"
               />
             </article>
           ))}
